@@ -15,7 +15,7 @@ setup(
     url=f"https://github.com/EleutherAI/{name}",
     author="Sid Black",
     author_email="sdtblck@gmail.com",
-    install_requires=["transformers", "einops", "numpy", "torch", "seaborn"],
+    install_requires=["transformers", "einops", "numpy", "torch", "seaborn", "fickling>=0.1.3,~=0.1.0"],
     classifiers=[
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3.6",

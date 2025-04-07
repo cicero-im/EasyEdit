@@ -1,6 +1,5 @@
 from sentence_transformers import SentenceTransformer, util
 from transformers import AutoModelForCausalLM, AutoTokenizer
-import pickle
 import json
 from torch.utils.data import Dataset
 from .ike_hparams import IKEHyperParams, IKEMultimodalHyperParams
@@ -10,6 +9,7 @@ from typing import Any, Dict, List, Tuple
 
 import torch
 from torch import tensor
+import fickling
 
 
 def apply_ike_to_model(
@@ -37,7 +37,7 @@ def apply_ike_to_model(
         safe_model_name = hparams.sentence_model_name.rsplit('/', 1)[-1]
         with open(f'{hparams.results_dir}/{hparams.alg_name}/embedding/'
                 f'{safe_model_name}_{type(train_ds).__name__}_{len(train_ds)}.pkl', "rb") as fIn:
-            stored_data = pickle.load(fIn)
+            stored_data = fickling.load(fIn)
             stored_sentences = stored_data['sentences']
             stored_embeddings = stored_data['embeddings']
         stored_embeddings = torch.tensor(stored_embeddings).to(device)
@@ -78,7 +78,7 @@ def apply_ike_to_multimodal_model(
     safe_model_name = hparams.sentence_model_name.rsplit('/', 1)[-1]
     with open(f'{hparams.results_dir}/{hparams.alg_name}/embedding/'
               f'{hparams.task_name}_embeddings.pkl', "rb") as fIn:
-        stored_data = pickle.load(fIn)
+        stored_data = fickling.load(fIn)
         stored_sentences = stored_data['sentences']
         stored_embeddings = stored_data['embeddings']
     stored_embeddings = torch.tensor(stored_embeddings).to(device)
