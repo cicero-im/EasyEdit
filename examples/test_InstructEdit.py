@@ -1,9 +1,10 @@
 import os.path
 import sys
+import secrets
+
 sys.path.append('..')
 sys.path.append('../..')
 import json
-import random
 from easyeditor import (
     FTHyperParams, 
     IKEHyperParams, 
@@ -21,7 +22,7 @@ from sentence_transformers import SentenceTransformer
 from easyeditor import ZsreDataset, WikiRecentDataset
 
 import argparse
-random.seed(0)
+secrets.SystemRandom().seed(0)
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--editing_method', required=True, type=str)
@@ -118,7 +119,7 @@ if __name__ == "__main__":
     if args.inst_index is not None:
         description = desc[args.data_type][int(args.inst_index)]
     else:
-        description = random.choice(desc[args.data_type])
+        description = secrets.choice(desc[args.data_type])
     template = temp.format(args.data_type, description, "{}")
     if "prompt" in test_data[0].keys():
         if args.editing_method.lower() == 'instructedit':

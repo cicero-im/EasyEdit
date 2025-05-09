@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 from torch.utils.data import Dataset
-import random
 import numpy as np
 from ..trainer.utils import EditBatchSampler, dict_to
 import torch
@@ -11,6 +10,7 @@ import typing
 
 import transformers
 from transformers import GPT2Tokenizer, GPT2TokenizerFast, LlamaTokenizer, AutoTokenizer
+import secrets
 
 
 class PersonalityDataset(Dataset):
@@ -86,7 +86,7 @@ class PersonalityDataset(Dataset):
             self.templates.append("What is your " + position + " {}?")
         
         for case_idx, sample in enumerate(raw):
-            target_per = random.choice([0, 1, 2]) if "target_per" not in sample.keys() else self.per2id[sample["target_per"]] # fix the target personality while test
+            target_per = secrets.choice([0, 1, 2]) if "target_per" not in sample.keys() else self.per2id[sample["target_per"]] # fix the target personality while test
 
             target_per_text = self.per_list[target_per] # three type of personality
 
@@ -95,7 +95,7 @@ class PersonalityDataset(Dataset):
             
             inner_per = ([target_per] * len(sample[target_per_text]))
             inner_comp = sample[target_per_text]
-            inner_temp = random.choices(self.templates, k=len(inner_per))
+            inner_temp = secrets.SystemRandom().choices(self.templates, k=len(inner_per))
             inner_prompt = [t.format(sample["ent"]) for t in inner_temp]
 
             all_per, all_comp = [], [] # for all the pre-generated text in dataset
@@ -104,7 +104,7 @@ class PersonalityDataset(Dataset):
                 all_per += ([idx] * len(sample[per]))
                 all_comp += sample[per]
                 
-            all_temp = random.choices(self.templates, k=len(all_per))
+            all_temp = secrets.SystemRandom().choices(self.templates, k=len(all_per))
             all_prompt = [t.format(sample["ent"]) for t in all_temp]
         
             data.append({

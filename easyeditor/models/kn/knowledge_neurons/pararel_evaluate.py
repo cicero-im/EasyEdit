@@ -3,7 +3,6 @@
 import argparse
 import json
 import os
-import random
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,6 +15,7 @@ from knowledge_neurons import (
     pararel_expanded,
 )
 from tqdm import tqdm
+import secrets
 
 if __name__ == "__main__":
     # parse arguments
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     RESULTS_DIR = Path(args.results_dir)
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    random.seed(args.seed)
+    secrets.SystemRandom().seed(args.seed)
 
     # load dataset
     # each item in pararel is the same 'fact' (head/relation/tail) expressed in different ways
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     def get_unrelated_fact(KEYS, uuid):
         n_keys = len(KEYS)
         while True:
-            random_uuid = KEYS[random.randint(0, n_keys - 1)]
+            random_uuid = KEYS[secrets.SystemRandom().randint(0, n_keys - 1)]
             if random_uuid == uuid:
                 continue
             return random_uuid

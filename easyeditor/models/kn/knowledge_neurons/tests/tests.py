@@ -1,10 +1,10 @@
-import random
 
 from knowledge_neurons import (
     KnowledgeNeurons,
     initialize_model_and_tokenizer,
     model_type,
 )
+import secrets
 
 
 def test_gpt(MODEL_NAME: str):
@@ -50,8 +50,8 @@ def test_gpt(MODEL_NAME: str):
     print("\nSuppressing random neurons: \n")
     random_neurons = [
         [
-            random.randint(0, kn.n_layers() - 1),
-            random.randint(0, kn.intermediate_size() - 1),
+            secrets.SystemRandom().randint(0, kn.n_layers() - 1),
+            secrets.SystemRandom().randint(0, kn.intermediate_size() - 1),
         ]
         for i in range(len(refined_neurons))
     ]
@@ -133,8 +133,8 @@ def test_bert_base():
     print("\nSuppressing random neurons: \n")
     random_neurons = [
         [
-            random.randint(0, kn.n_layers() - 1),
-            random.randint(0, kn.intermediate_size() - 1),
+            secrets.SystemRandom().randint(0, kn.n_layers() - 1),
+            secrets.SystemRandom().randint(0, kn.intermediate_size() - 1),
         ]
         for i in range(len(refined_neurons))
     ]
@@ -242,8 +242,8 @@ def test_bert_multilingual():
     print("\nSuppressing random neurons: \n")
     random_neurons = [
         [
-            random.randint(0, ml_model.config.num_hidden_layers - 1),
-            random.randint(0, ml_model.config.intermediate_size - 1),
+            secrets.SystemRandom().randint(0, ml_model.config.num_hidden_layers - 1),
+            secrets.SystemRandom().randint(0, ml_model.config.intermediate_size - 1),
         ]
         for i in range(len(refined_neurons))
     ]
