@@ -1,8 +1,9 @@
 import os.path
 import sys
+import secrets
+
 sys.path.append('..')
 import json
-import random
 from easyeditor import (
     FTHyperParams, 
     IKEHyperParams, 
@@ -48,7 +49,7 @@ if __name__ == "__main__":
     test_data = json.load(open(os.path.join(args.data_dir, 'zsre_mend_eval_portability_gpt4.json'), 'r', encoding='utf-8'))
 
     if args.ds_size is not None:
-        test_data = random.sample(test_data, args.ds_size)
+        test_data = secrets.SystemRandom().sample(test_data, args.ds_size)
 
     prompts = [test_data_['src'] for test_data_ in test_data]
     rephrase_prompts = [edit_data_['rephrase'] for edit_data_ in test_data]

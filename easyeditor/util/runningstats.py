@@ -43,12 +43,12 @@ saved to and loaded from numpy npz files.
 
 import math
 import os
-import random
 import struct
 
 import numpy
 import torch
 from torch.utils.data.sampler import Sampler
+import secrets
 
 
 def tally(stat, dataset, cache=None, quiet=False, **kwargs):
@@ -1549,7 +1549,7 @@ class FixedRandomSubsetSampler(FixedSubsetSampler):
     """
 
     def __init__(self, data_source, start=None, end=None, seed=1):
-        rng = random.Random(seed)
+        rng = secrets.SystemRandom().Random(seed)
         shuffled = list(range(len(data_source)))
         rng.shuffle(shuffled)
         self.data_source = data_source
@@ -1609,7 +1609,6 @@ def _unit_test():
 
     warnings.filterwarnings("error")
     import argparse
-    import random
     import shutil
     import tempfile
     import time
@@ -1619,7 +1618,7 @@ def _unit_test():
     parser.add_argument("--test_size", type=int, default=1000000)
     args = parser.parse_args()
     testdir = tempfile.mkdtemp()
-    batch_size = random.randint(500, 1500)
+    batch_size = secrets.SystemRandom().randint(500, 1500)
 
     # Test NaNboxing.
     assert numpy.isnan(null_numpy_value)

@@ -10,6 +10,7 @@ import torch.nn as nn
 
 import numpy as np
 import torch
+import secrets
 
 LOG = logging.getLogger(__name__)
 
@@ -299,12 +300,11 @@ def parent_module(model, pname):
 
 
 if __name__ == "__main__":
-    import random
 
     stopper = EarlyStopper(1000, "loss/edit")
 
     data = [
-        (100 * idx, {"loss/edit": 2 ** (1 - idx / 10) + random.random()})
+        (100 * idx, {"loss/edit": 2 ** (1 - idx / 10) + secrets.SystemRandom().random()})
         for idx in range(100)
     ]
 

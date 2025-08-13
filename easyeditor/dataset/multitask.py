@@ -1,5 +1,4 @@
 import json
-import random
 from copy import deepcopy
 from pathlib import Path
 
@@ -10,6 +9,7 @@ import transformers
 from transformers import GPT2Tokenizer, GPT2TokenizerFast, LlamaTokenizer
 from ..util.globals import *
 from ..trainer.utils import dict_to
+import secrets
 
 def add_gpt_sep(tokenizer, model):
     tokenizer.add_special_tokens({'sep_token': '</s>'})
@@ -108,9 +108,7 @@ class MultiTaskDataset(Dataset):
 
         with open(multi_task, "r") as f:
             raw = json.load(f)
-
-        from random import choice
-        random.seed(0)
+        secrets.SystemRandom().seed(0)
 
         data = []
         for i, record in enumerate(raw):
@@ -119,10 +117,10 @@ class MultiTaskDataset(Dataset):
             assert 'type' in record.keys(), 'type not found in data'
             task = record['type']
             if task == 'convsent':
-                description = choice(desc[task]).replace("[LABEL]", "positive" if "positively" in record["target_new"] else "negative").replace("[TOPIC]", record['subject'])
+                description = secrets.choice(desc[task]).replace("[LABEL]", "positive" if "positively" in record["target_new"] else "negative").replace("[TOPIC]", record['subject'])
                 template = temp.format(task, description, record['prompt'])
             else:
-                description = choice(desc[task])
+                description = secrets.choice(desc[task])
                 template = temp.format(task, description, record['prompt'])
                 
             request = {
@@ -142,7 +140,7 @@ class MultiTaskDataset(Dataset):
                     if isinstance(record["locality"][locality_key], list):
                         for item in record["locality"][locality_key]:
                             prompt += [item["prompt"]]
-                            ground_truth += [choice(choice(item["ground_truth"]))]
+                            ground_truth += [secrets.choice(secrets.choice(item["ground_truth"]))]
                         request["locality"]["prompt"] += prompt
                         request["locality"]["ground_truth"] += ground_truth
                     else:
@@ -159,7 +157,7 @@ class MultiTaskDataset(Dataset):
                     if isinstance(record["portability"][portability_key], list):
                         for item in record["portability"][portability_key]:
                             prompt += [item["prompt"]]
-                            ground_truth += [choice(choice(item["ground_truth"]))]
+                            ground_truth += [secrets.choice(secrets.choice(item["ground_truth"]))]
                         request["portability"]["prompt"] += prompt
                         request["portability"]["ground_truth"] += ground_truth
                     else:

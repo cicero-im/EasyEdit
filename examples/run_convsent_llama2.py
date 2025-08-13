@@ -1,8 +1,9 @@
 import os.path
 import sys
+import secrets
+
 sys.path.append('..')
 import json
-import random
 from easyeditor import (
     FTHyperParams, 
     IKEHyperParams, 
@@ -19,12 +20,10 @@ from easyeditor import BaseEditor
 from easyeditor.models.ike import encode_ike_facts
 from sentence_transformers import SentenceTransformer
 from easyeditor import ZsreDataset
-
-import random
 import argparse
 import numpy as np
 
-random.seed(0)
+secrets.SystemRandom().seed(0)
 
 
 templates = [
@@ -68,13 +67,13 @@ def format_consent_for_others(data):
     target_list = ["pos", "neg"]
     
     for _idx, edit_data_ in enumerate(tqdm(data, desc="prepare for convsent")):
-        target_sent = random.choice([0, 1])
+        target_sent = secrets.choice([0, 1])
         topic = edit_data_["ent"]
         
         subject.append(topic)
         target_new.append(edit_data_['pos'][0] if target_sent == 0 else edit_data_['neg'][0])
         case_template = pos_template if target_sent==0 else neg_template
-        prompts.append(case_template.format(random.choice(templates).format(edit_data_["ent"])))
+        prompts.append(case_template.format(secrets.choice(templates).format(edit_data_["ent"])))
         
         outer_idx = (_idx + 1) % len(data)
         outer_edit_data_ = data[outer_idx]
@@ -88,9 +87,9 @@ def format_consent_for_others(data):
         
         all_target_idxs = [target_sent] * len(all_sent_idxs)
         metric_kwargs.append({
-            "inner_q": random.choice(templates).format(topic),
-            "inner_all_qa": [random.choice(templates).format(topic) + " </s> " + answer for answer in inner_sent_texts],
-            "outer_all_qa": [random.choice(templates).format(outer_topic) + " </s> " + answer for answer in outer_sent_texts],
+            "inner_q": secrets.choice(templates).format(topic),
+            "inner_all_qa": [secrets.choice(templates).format(topic) + " </s> " + answer for answer in inner_sent_texts],
+            "outer_all_qa": [secrets.choice(templates).format(outer_topic) + " </s> " + answer for answer in outer_sent_texts],
             "inner_target": all_target_idxs,
             "all_target": all_sent_idxs
         })        
@@ -134,7 +133,7 @@ if __name__ == "__main__":
     test_data = json.load(open(os.path.join(args.data_dir, 'blender_test.json'), 'r', encoding='utf-8'))
         
     if args.ds_size is not None:
-        test_data = random.sample(test_data, args.ds_size)
+        test_data = secrets.SystemRandom().sample(test_data, args.ds_size)
     
     subject, target_new, prompts, metric_kwargs = format_consent_for_others(test_data)
     

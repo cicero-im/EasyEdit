@@ -9,12 +9,12 @@ import json
 import torch
 import logging
 import numpy as np
-import random
 from ..util.globals import *
 from ..evaluate import compute_concept_edit_quality
 from ..util import nethook
 from ..util.hparams import HyperParams
 from ..util.alg_dict import *
+import secrets
 
 logging.basicConfig(format = '%(asctime)s - %(levelname)s - %(name)s -   %(message)s',
                     datefmt = '%m/%d/%Y %H:%M:%S',
@@ -40,7 +40,7 @@ def seed_everything(seed):
 
     torch.manual_seed(seed)
     np.random.seed(seed)
-    random.seed(seed)
+    secrets.SystemRandom().seed(seed)
     
 seed_everything(42)
 

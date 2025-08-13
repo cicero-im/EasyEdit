@@ -1,5 +1,4 @@
 import copy
-import random
 
 import torch
 from torch.nn import functional as F
@@ -12,6 +11,7 @@ from transformers.activations import ACT2FN
 from .merge import slerp, GTA, linear
 import torch.nn as nn
 import gc
+import secrets
 
 merge_dict = {
     'slerp': slerp(),
@@ -171,7 +171,7 @@ class WISE(torch.nn.Module):
                 neg_memo_loss = torch.stack(memory_loss).mean()
                 loss += neg_memo_loss
                 if len(edit_history) > 0:
-                    memo_input = random.choice(edit_history)[0]
+                    memo_input = secrets.choice(edit_history)[0]
                     memo_input = {f"{k1}" : v1.to(self.config.device) for k1, v1 in memo_input.items()}
                     self.model(**memo_input)
 
