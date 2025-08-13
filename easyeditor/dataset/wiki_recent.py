@@ -1,5 +1,4 @@
 import json
-import random
 from pathlib import Path
 
 import torch
@@ -9,6 +8,7 @@ import transformers
 from transformers import GPT2Tokenizer, GPT2TokenizerFast, LlamaTokenizer
 from ..util.globals import *
 from ..trainer.utils import dict_to
+import secrets
 
 class WikiRecentDataset(Dataset):
 
@@ -54,7 +54,7 @@ class WikiRecentDataset(Dataset):
             # ans_toks = tok(" " + record["loc_ans"])["input_ids"]
             if record["target_new"] == "":
                 continue
-            loc = random.choice(record["locality"]["Relation_Specificity"])
+            loc = secrets.choice(record["locality"]["Relation_Specificity"])
             data.append(
                 {
                     "case_id": i,
@@ -71,7 +71,7 @@ class WikiRecentDataset(Dataset):
                     #     for i in range(len(ans_toks))
                     # ],
                     "locality_prompt": loc["prompt"],
-                    "locality_ground_truth": random.choice(random.choice(loc["ground_truth"])),
+                    "locality_ground_truth": secrets.choice(secrets.choice(loc["ground_truth"])),
                     "cond": "{} >> {} || {}".format(
                         "|ORIGIN_OUTPUT|",
                         record["target_new"],

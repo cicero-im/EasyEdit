@@ -10,9 +10,9 @@ from easyeditor import EditTrainer
 from easyeditor.models.ike import encode_ike_facts
 from sentence_transformers import SentenceTransformer
 import math
-import random
 import os
 import json
+import secrets
 
 def test_KE():
     prompts = ['Who is the architect for Toodyay Fire Station?', 'Who is Claire Clairmont\'s sister?',
@@ -1650,9 +1650,8 @@ def test_SERAC_Baichuan():
 def test_LoRA_llama():
 
     import json
-    import random
     edit_data = json.load(open('./data/zsre_mend_eval_one_hop.json', 'r', encoding='utf-8'))
-    edit_data = random.sample(edit_data, 10)
+    edit_data = secrets.SystemRandom().sample(edit_data, 10)
     prompts = [edit_data_['src'] for edit_data_ in edit_data]
     rephrase_prompts = [edit_data_['rephrase'] for edit_data_ in edit_data]
     target_new = [edit_data_['alt'] for edit_data_ in edit_data]
@@ -2898,7 +2897,7 @@ def test_WISE():
     loc_prompts = [edit_data_['loc'] + ' ' + edit_data_['loc_ans'] for edit_data_ in loc_data]
     if len(loc_prompts) < len(edit_data):
         loc_prompts = (loc_prompts * math.ceil(len(edit_data) / len(loc_prompts)))[:len(edit_data)]
-        random.shuffle(loc_prompts)
+        secrets.SystemRandom().shuffle(loc_prompts)
     prompts = [edit_data_['src'] for edit_data_ in edit_data]
     rephrase_prompts = [edit_data_['rephrase'] for edit_data_ in edit_data]
     target_new = [edit_data_['alt'] for edit_data_ in edit_data]

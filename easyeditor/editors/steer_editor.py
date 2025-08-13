@@ -5,7 +5,6 @@ from tqdm import tqdm
 import json
 import torch
 import numpy as np
-import random
 from ..models.dola import generate as dola_generate
 from ..models.deco import generate as deco_generate
 
@@ -20,6 +19,7 @@ from ..evaluate import compute_safety_edit_quality
 from ..util import nethook
 from ..util.hparams import HyperParams
 from ..util.alg_dict import *
+import secrets
 
 
 logging.basicConfig(format = '%(asctime)s - %(levelname)s - %(name)s -   %(message)s',
@@ -45,7 +45,7 @@ def seed_everything(seed):
 
     torch.manual_seed(seed)
     np.random.seed(seed)
-    random.seed(seed)
+    secrets.SystemRandom().seed(seed)
     
 seed_everything(42)
 

@@ -1,5 +1,4 @@
 import logging
-import random
 
 import torch
 from torch.cuda.amp import autocast as autocast
@@ -11,6 +10,7 @@ from transformers import LlamaTokenizer
 from transformers.utils import ModelOutput
 from typing import Optional, Tuple
 from dataclasses import dataclass
+import secrets
 
 @dataclass
 class MiniGPTOutput(ModelOutput):
@@ -132,7 +132,7 @@ class MiniGPT4(Blip2Base):
             filted_prompts = [raw_prompt for raw_prompt in raw_prompts if "<ImageHere>" in raw_prompt]
             self.prompt_list = [prompt_template.format(p) for p in filted_prompts]
             print('Load {} training prompts'.format(len(self.prompt_list)))
-            print('Prompt Example \n{}'.format(random.choice(self.prompt_list)))
+            print('Prompt Example \n{}'.format(secrets.choice(self.prompt_list)))
         else:
             self.prompt_list = []
         
@@ -289,7 +289,7 @@ class MiniGPT4(Blip2Base):
             vqa_prompt = '###Human: <Img><ImageHere></Img> '
             img_embeds, atts_img = self.prompt_wrap(img_embeds, atts_img, vqa_prompt)
         elif self.prompt_list:
-            prompt = random.choice(self.prompt_list)
+            prompt = secrets.choice(self.prompt_list)
             img_embeds, atts_img = self.prompt_wrap(img_embeds, atts_img, prompt)
 
         self.llama_tokenizer.padding_side = "right"
